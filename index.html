@@ -4,26 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The Rebelist: an engineering manager in Munich, building backend systems since 2012. Self-managed product teams, delivery processes built for AI, and articles on the leadership most organisations get wrong.">
+    <meta name="description" content="Engineering manager in Munich. No approval chains, no story-point games. My teams decide what to build and ship it themselves.">
     <meta name="author" content="Francisco Vilgre La Madrid">
     <meta name="keywords" content="Engineering Manager, Engineering Leadership, Product Engineering, Self-Managed Teams, Engineering Metrics, LLM Applications, AI Agents, Python, FastAPI, Event-Driven Architecture, Domain-Driven Design, Kafka, Kubernetes, AWS, Munich">
     <meta name="theme-color" content="#f3efe4">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="The Rebelist">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="The Rebelist · Engineering Leadership, Honestly">
-    <meta property="og:description" content="Engineering manager in Munich, building backend systems since 2012. On self-managed teams, what AI changes for engineers, and the leadership most organisations get wrong.">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="The Rebelist · Engineers own the problem">
+    <meta property="og:description" content="Engineering manager in Munich. No approval chains, no story-point games. My teams decide what to build and ship it themselves.">
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/195816070?v=4">
     <meta property="og:image:alt" content="Francisco 'The Rebelist' La Madrid">
     <meta property="og:url" content="https://rebelist.github.io/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="The Rebelist · Engineering Leadership, Honestly">
-    <meta name="twitter:description" content="Engineering manager in Munich, building backend systems since 2012. On self-managed teams, what AI changes for engineers, and the leadership most organisations get wrong.">
+    <meta name="twitter:title" content="The Rebelist · Engineers own the problem">
+    <meta name="twitter:description" content="Engineering manager in Munich. No approval chains, no story-point games. My teams decide what to build and ship it themselves.">
     <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/195816070?v=4">
     <meta name="google-site-verification" content="mDhFvxwz-FxAyzWtrrppjBRqVO4IrdLafTFVR9xoh0Y" />
     <meta name="robots" content="index, follow">
     <meta name="msvalidate.01" content="A7695871F6F6ACBBA99A79B57AC94A4C" />
-    <title>The Rebelist · Francisco La Madrid, Engineering Manager &amp; Writer</title>
+    <title>The Rebelist · Engineers own the problem</title>
     <link rel="canonical" href="https://rebelist.github.io/">
     <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
@@ -38,9 +38,21 @@
 
     <!-- GDPR Consent Management -->
     <script>
+        // Lets CSS hide .reveal items only when JS can show them again
+        document.documentElement.classList.add('js');
+
+        // localStorage throws when storage is blocked (privacy settings, some in-app browsers)
+        function readConsent() {
+            try { return localStorage.getItem('analytics-consent'); } catch (e) { return null; }
+        }
+
+        function storeConsent(value) {
+            try { localStorage.setItem('analytics-consent', value); } catch (e) { /* choice lasts this visit only */ }
+        }
+
         // Initialize consent state
-        window.consentGiven = localStorage.getItem('analytics-consent') === 'true';
-        window.consentDeclined = localStorage.getItem('analytics-consent') === 'false';
+        window.consentGiven = readConsent() === 'true';
+        window.consentDeclined = readConsent() === 'false';
 
         // Only load Google Analytics if consent is given
         if (window.consentGiven) {
@@ -48,6 +60,8 @@
         }
 
         function loadGoogleAnalytics() {
+            if (window.gaLoaded) return;
+            window.gaLoaded = true;
             const script = document.createElement('script');
             script.async = true;
             script.src = 'https://www.googletagmanager.com/gtag/js?id=G-1Z3P6YJ9TS';
@@ -63,7 +77,7 @@
         }
 
         function giveConsent() {
-            localStorage.setItem('analytics-consent', 'true');
+            storeConsent('true');
             window.consentGiven = true;
             window.consentDeclined = false;
             hideConsentBanner();
@@ -71,18 +85,37 @@
         }
 
         function declineConsent() {
-            localStorage.setItem('analytics-consent', 'false');
+            const wasTracking = window.gaLoaded;
+            storeConsent('false');
             window.consentGiven = false;
             window.consentDeclined = true;
             hideConsentBanner();
+            if (wasTracking) {
+                // Withdrawn consent: delete GA cookies and reload so the GA script is gone
+                document.cookie.split(';').forEach(function (c) {
+                    const name = c.split('=')[0].trim();
+                    if (name.indexOf('_ga') === 0) {
+                        document.cookie = name + '=; Max-Age=0; path=/';
+                        document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+                        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname;
+                    }
+                });
+                setTimeout(function () { location.reload(); }, 350);
+            }
+        }
+
+        function showConsentBanner() {
+            const banner = document.getElementById('consent-banner');
+            if (!banner) return;
+            banner.hidden = false;
+            requestAnimationFrame(function () { banner.classList.remove('is-hidden'); });
         }
 
         function hideConsentBanner() {
             const banner = document.getElementById('consent-banner');
-            if (banner) {
-                banner.style.transform = 'translateY(120%)';
-                setTimeout(() => banner.remove(), 350);
-            }
+            if (!banner) return;
+            banner.classList.add('is-hidden');
+            setTimeout(function () { banner.hidden = true; }, 350);
         }
     </script>
 
@@ -183,7 +216,7 @@
             --paper-deep: #ece6d6;
             --ink: #16140f;
             --ink-soft: #514c40;
-            --ink-faint: #8a8475;
+            --ink-faint: #6b6557; /* ≥4.5:1 on --paper and --paper-deep (WCAG AA) */
             --accent: #db2c95;
             --accent-ink: #a81a6f;
             --hairline: rgba(22, 20, 15, 0.16);
@@ -204,6 +237,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 120px;
         }
 
         body {
@@ -239,6 +273,39 @@
             text-decoration: none;
         }
 
+        :focus-visible {
+            outline: 2px solid var(--accent-ink);
+            outline-offset: 3px;
+        }
+
+        .colophon :focus-visible,
+        .consent-banner :focus-visible {
+            outline-color: var(--paper);
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            z-index: 200;
+            padding: 0.7rem 1rem;
+            background: var(--ink);
+            color: var(--paper);
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transform: translateY(-120%);
+        }
+
+        .skip-link:focus {
+            transform: none;
+        }
+
+        main:focus {
+            outline: none;
+        }
+
         .wrap {
             width: 100%;
             max-width: var(--measure);
@@ -253,7 +320,7 @@
 
         .kicker {
             font-family: var(--mono);
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             letter-spacing: 0.22em;
             text-transform: uppercase;
             color: var(--ink-faint);
@@ -301,7 +368,7 @@
             list-style: none;
             gap: 1.6rem;
             font-family: var(--mono);
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             letter-spacing: 0.14em;
             text-transform: uppercase;
         }
@@ -325,11 +392,11 @@
             transition: transform 0.3s ease;
         }
 
-        .navlinks a:hover {
+        .navlinks a:is(:hover, :focus-visible) {
             color: var(--ink);
         }
 
-        .navlinks a:hover::after {
+        .navlinks a:is(:hover, :focus-visible)::after {
             transform: scaleX(1);
         }
 
@@ -340,7 +407,7 @@
             padding: 0.5rem 0;
             border-top: 1px solid var(--hairline);
             font-family: var(--mono);
-            font-size: 0.68rem;
+            font-size: 0.72rem;
             letter-spacing: 0.16em;
             text-transform: uppercase;
             color: var(--ink-faint);
@@ -411,13 +478,13 @@
             transition: transform 0.25s ease;
         }
 
-        .btn:hover {
+        .btn:is(:hover, :focus-visible) {
             background: var(--accent);
             border-color: var(--accent);
             color: #fff;
         }
 
-        .btn:hover .arrow {
+        .btn:is(:hover, :focus-visible) .arrow {
             transform: translateX(5px);
         }
 
@@ -426,7 +493,7 @@
             color: var(--ink);
         }
 
-        .btn--ghost:hover {
+        .btn--ghost:is(:hover, :focus-visible) {
             background: var(--ink);
             border-color: var(--ink);
             color: var(--paper);
@@ -456,7 +523,7 @@
 
         .stint__years {
             font-family: var(--mono);
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             letter-spacing: 0.16em;
             text-transform: uppercase;
             color: var(--ink-faint);
@@ -490,7 +557,7 @@
         /* ---------- What matters now ---------- */
         .shifts {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             border-top: 1px solid var(--hairline);
             border-left: 1px solid var(--hairline);
             list-style: none;
@@ -520,7 +587,7 @@
 
         .shift__proof {
             font-family: var(--mono);
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             color: var(--ink-faint);
@@ -532,7 +599,7 @@
             transition: color 0.25s ease, border-color 0.25s ease;
         }
 
-        .shift__proof a:hover {
+        .shift__proof a:is(:hover, :focus-visible) {
             color: var(--accent-ink);
             border-color: var(--accent);
         }
@@ -577,7 +644,6 @@
             padding: 0.32rem 0.72rem;
             border: 1px solid var(--hairline);
             color: var(--ink-soft);
-            transition: border-color 0.25s ease, color 0.25s ease;
         }
 
         .stack__list--now li {
@@ -585,16 +651,7 @@
             color: var(--ink);
         }
 
-        .stack__list li:hover {
-            border-color: var(--accent);
-            color: var(--accent-ink);
-        }
-
         /* ---------- Section scaffolding ---------- */
-        section[id] {
-            scroll-margin-top: 110px;
-        }
-
         .section {
             padding: clamp(2.25rem, 5vw, 3.5rem) 0;
         }
@@ -647,7 +704,7 @@
             align-items: baseline;
             padding: 1.8rem 0.4rem;
             border-top: 1px solid var(--hairline);
-            transition: padding 0.3s ease, background 0.3s ease;
+            transition: background 0.3s ease;
         }
 
         .section__head + .entries li:first-child .entry {
@@ -674,7 +731,7 @@
 
         .entry__meta {
             font-family: var(--mono);
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             letter-spacing: 0.16em;
             text-transform: uppercase;
             color: var(--ink-faint);
@@ -702,17 +759,23 @@
             transition: transform 0.3s ease, color 0.25s ease;
         }
 
-        .entry:hover {
-            background: var(--paper-deep);
-            padding-left: 1.2rem;
-            padding-right: 1.2rem;
+        .entry__body {
+            transition: transform 0.3s ease;
         }
 
-        .entry:hover .entry__title {
+        .entry:is(:hover, :focus-visible) {
+            background: var(--paper-deep);
+        }
+
+        .entry:is(:hover, :focus-visible) .entry__body {
+            transform: translateX(0.8rem);
+        }
+
+        .entry:is(:hover, :focus-visible) .entry__title {
             color: var(--accent-ink);
         }
 
-        .entry:hover .entry__go {
+        .entry:is(:hover, :focus-visible) .entry__go {
             color: var(--accent);
             transform: translateX(6px);
         }
@@ -723,7 +786,7 @@
             gap: 0.5rem;
             margin-top: 1.6rem;
             font-family: var(--mono);
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             color: var(--ink);
@@ -734,11 +797,11 @@
             transition: transform 0.25s ease;
         }
 
-        .more-link:hover {
+        .more-link:is(:hover, :focus-visible) {
             color: var(--accent-ink);
         }
 
-        .more-link:hover .arrow {
+        .more-link:is(:hover, :focus-visible) .arrow {
             transform: translateX(5px);
         }
 
@@ -767,7 +830,7 @@
             justify-content: space-between;
             align-items: center;
             font-family: var(--mono);
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--ink-faint);
@@ -780,10 +843,6 @@
             line-height: 1.1;
         }
 
-        .project__name .tag {
-            color: var(--accent);
-        }
-
         .project__desc {
             color: var(--ink-soft);
             font-size: 0.97rem;
@@ -792,7 +851,7 @@
 
         .project__go {
             font-family: var(--mono);
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             display: inline-flex;
@@ -805,15 +864,15 @@
             transition: transform 0.25s ease;
         }
 
-        .project:hover {
+        .project:is(:hover, :focus-visible) {
             background: var(--paper-deep);
         }
 
-        .project:hover .project__go {
+        .project:is(:hover, :focus-visible) .project__go {
             color: var(--accent-ink);
         }
 
-        .project:hover .project__go .arrow {
+        .project:is(:hover, :focus-visible) .project__go .arrow {
             transform: translateX(5px);
         }
 
@@ -823,10 +882,6 @@
             grid-template-columns: 1.15fr 1fr;
             gap: 1.4rem 3rem;
             padding: 2.4rem 1.9rem 2.2rem;
-            background: var(--paper-deep);
-        }
-
-        .project--feature:hover {
             background: var(--paper-deep);
         }
 
@@ -960,13 +1015,13 @@
             color: var(--ink);
         }
 
-        .btn--light:hover {
+        .btn--light:is(:hover, :focus-visible) {
             background: var(--accent);
             border-color: var(--accent);
             color: #fff;
         }
 
-        .colophon .btn--light:hover {
+        .colophon .btn--light:is(:hover, :focus-visible) {
             color: #fff;
         }
 
@@ -975,12 +1030,12 @@
             border-color: rgba(243, 239, 228, 0.6);
         }
 
-        .btn--outline-light:hover {
+        .btn--outline-light:is(:hover, :focus-visible) {
             background: var(--paper);
             border-color: var(--paper);
         }
 
-        .colophon .btn--outline-light:hover {
+        .colophon .btn--outline-light:is(:hover, :focus-visible) {
             color: var(--ink);
         }
 
@@ -998,9 +1053,6 @@
             display: flex;
             gap: 1.4rem;
             font-size: 1.3rem;
-        }
-
-        .social {
             margin-bottom: 2rem;
         }
 
@@ -1016,14 +1068,33 @@
             transition: color 0.25s ease, transform 0.25s ease;
         }
 
-        .social a:hover {
+        .social a:is(:hover, :focus-visible) {
             color: var(--accent);
             transform: translateY(-3px);
         }
 
+        .colophon__meta a,
+        .linkish {
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            color: inherit;
+            background: none;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .colophon__meta a:is(:hover, :focus-visible),
+        .linkish:is(:hover, :focus-visible) {
+            color: var(--paper);
+        }
+
         .colophon__meta {
             font-family: var(--mono);
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: rgba(243, 239, 228, 0.55);
@@ -1051,6 +1122,14 @@
             box-shadow: 0 6px 24px rgba(22, 20, 15, 0.18);
         }
 
+        .consent-banner.is-hidden {
+            transform: translateY(calc(100% + 2rem));
+        }
+
+        .consent-banner[hidden] {
+            display: none;
+        }
+
         .consent-text {
             flex: 1 1 100%;
             font-size: 0.82rem;
@@ -1065,7 +1144,7 @@
 
         .consent-btn {
             font-family: var(--mono);
-            font-size: 0.66rem;
+            font-size: 0.75rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             padding: 0.45rem 0.85rem;
@@ -1077,24 +1156,24 @@
         }
 
         .consent-btn-accept {
-            background: var(--accent);
-            border-color: var(--accent);
+            background: var(--accent-ink);
+            border-color: var(--accent-ink);
             color: #fff;
         }
 
-        .consent-btn-accept:hover {
+        .consent-btn-accept:is(:hover, :focus-visible) {
             background: #fff;
             color: var(--accent-ink);
             border-color: #fff;
         }
 
-        .consent-btn-decline:hover {
+        .consent-btn-decline:is(:hover, :focus-visible) {
             background: var(--paper);
             color: var(--ink);
         }
 
         /* ---------- Reveal animation ---------- */
-        .reveal {
+        .js .reveal {
             opacity: 0;
             transform: translateY(22px);
         }
@@ -1140,12 +1219,34 @@
         }
 
         @media (max-width: 620px) {
+            .masthead {
+                position: static;
+            }
+
+            html {
+                scroll-padding-top: 0;
+            }
+
+            .masthead__top {
+                flex-wrap: wrap;
+                gap: 0.6rem;
+            }
+
             .navlinks {
-                display: none;
+                width: 100%;
+                gap: 1.1rem;
+                letter-spacing: 0.06em;
+                overflow-x: auto;
+            }
+
+            .navlinks a {
+                display: inline-block;
+                padding: 0.35rem 0;
             }
 
             .masthead__strip {
-                font-size: 0.6rem;
+                flex-wrap: wrap;
+                gap: 0.2rem 1rem;
             }
 
             .entry {
@@ -1167,11 +1268,6 @@
                 padding-left: 1.3rem;
                 padding-right: 1.3rem;
             }
-
-            .entry:hover {
-                padding-left: 0.4rem;
-                padding-right: 0.4rem;
-            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1179,7 +1275,7 @@
                 scroll-behavior: auto;
             }
 
-            .reveal {
+            .js .reveal {
                 opacity: 1;
                 transform: none;
                 transition: none;
@@ -1194,6 +1290,8 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- ============ MASTHEAD ============ -->
     <header class="masthead">
         <div class="wrap">
@@ -1219,11 +1317,11 @@
         </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
         <!-- ============ HERO ============ -->
         <section class="hero">
             <div class="wrap">
-                <span class="kicker hero__index reveal">No. 01 · Manifesto</span>
+                <span class="kicker hero__index reveal">No. 01</span>
                 <h1 class="reveal">Engineers own the problem. I remove what makes them <span class="accent">wait.</span></h1>
                 <p class="hero__lead reveal">
                     I'm an engineering manager in Munich, building backend systems since 2012. My teams get the context, a clear owner for each area and a direct line to the customer. I spend my time on what slows them down: approval chains, slow reviews, manual testing, missing information. Now that AI writes much of the code, <strong>that is where the time goes.</strong></p>
@@ -1284,11 +1382,6 @@
                         <p>When a prototype takes an afternoon, the scarce skill is knowing which one deserves a second day. I pull engineers into discovery and customer data from the start, so "is this the right problem?" gets asked before the first commit.</p>
                         <span class="shift__proof">Tried with my own team: <a href="https://rebelist.medium.com/why-engineers-must-start-thinking-like-founders-aa366dddc2bc">the Product Engineer model</a></span>
                     </li>
-                    <li class="shift">
-                        <h3>AI that says when it doesn't know</h3>
-                        <p>Most AI products always produce an answer, because output feels like value. In Kiteshift, the engine is built to stop and say what is missing when it doesn't have enough context. Checking and limiting what a model is allowed to claim is a big part of the engineering now.</p>
-                        <span class="shift__proof"><a href="#kiteshift">Kiteshift</a> · <a href="#revelations">revelations</a></span>
-                    </li>
                 </ul>
                 <div class="faded">
                     <span class="kicker">Matters less now</span>
@@ -1303,7 +1396,6 @@
                         <li>LLM agents</li>
                         <li>RAG</li>
                         <li>PostgreSQL</li>
-                        <li>AI coding agents</li>
                     </ul>
                     <span class="kicker">Run in production</span>
                     <ul class="stack__list">
@@ -1385,7 +1477,7 @@
                     <article class="project project--feature" id="kiteshift">
                         <span class="project__meta"><span>Personal strategy · AI</span><span class="project__status">Early development · private</span></span>
                         <div>
-                            <span class="project__name">Kiteshift</span>
+                            <h3 class="project__name">Kiteshift</h3>
                             <p class="project__tagline">A plan for when the decision is someone else's.</p>
                             <p class="project__desc">A budget approval, a place at a school, a deal with a landlord: outcomes someone else has to grant. Often the person with power offers you a default, and saying yes is the easy mistake. Kiteshift turns what you want into a sequence of steps. Each step says how you will know it worked and how it could fail. When you learn something new, the plan changes with it.</p>
                         </div>
@@ -1401,19 +1493,19 @@
                     </article>
                     <a class="project" id="streamline" href="https://github.com/rebelist/streamline">
                         <span class="project__meta"><span>Engineering metrics</span><span>Open source</span></span>
-                        <span class="project__name">streamline</span>
+                        <h3 class="project__name">streamline</h3>
                         <span class="project__desc">Pulls delivery data from Jira and turns it into cycle time, lead time and throughput dashboards in Grafana, so a team can see where work waits.</span>
                         <span class="project__go">View on GitHub <span class="arrow" aria-hidden="true">→</span></span>
                     </a>
                     <a class="project" id="revelations" href="https://github.com/rebelist/revelations">
                         <span class="project__meta"><span>LLM · RAG</span><span>Learning prototype</span></span>
-                        <span class="project__name">revelations</span>
+                        <h3 class="project__name">revelations</h3>
                         <span class="project__desc">A retrieval-augmented generation prototype that indexes Confluence spaces, so answers to internal questions are one query away.</span>
                         <span class="project__go">View on GitHub <span class="arrow" aria-hidden="true">→</span></span>
                     </a>
                     <a class="project" href="https://github.com/rebelist/hack">
                         <span class="project__meta"><span>Team tooling</span><span>CLI</span></span>
-                        <span class="project__name">hack</span>
+                        <h3 class="project__name">hack</h3>
                         <span class="project__desc">A command-line tool that automates the boring, repetitive work and standardises how a team ships.</span>
                         <span class="project__go">View on GitHub <span class="arrow" aria-hidden="true">→</span></span>
                     </a>
@@ -1481,19 +1573,19 @@
             </div>
             <div class="colophon__row">
                 <p class="colophon__meta">&copy; <span id="year">2026</span> The Rebelist · Seeking better ways to build software</p>
-                <p class="colophon__meta">Munich, Germany · Spanish / English / German</p>
+                <p class="colophon__meta">Munich, Germany · Spanish / English / German · <a href="/privacy.html">Privacy</a> · <button type="button" class="linkish" id="cookie-settings">Cookie settings</button></p>
             </div>
         </div>
     </footer>
 
     <!-- ============ CONSENT BANNER ============ -->
-    <div id="consent-banner" class="consent-banner" style="display: none;" role="dialog" aria-label="Cookie consent">
+    <div id="consent-banner" class="consent-banner is-hidden" role="region" aria-label="Analytics consent" hidden>
         <p class="consent-text">
             May I count your visit with Google Analytics? Nothing is tracked unless you say yes.
         </p>
         <div class="consent-buttons">
-            <button class="consent-btn consent-btn-decline" onclick="declineConsent()">Decline</button>
-            <button class="consent-btn consent-btn-accept" onclick="giveConsent()">Accept</button>
+            <button type="button" class="consent-btn consent-btn-decline" id="consent-decline">Decline</button>
+            <button type="button" class="consent-btn consent-btn-accept" id="consent-accept">Accept</button>
         </div>
     </div>
 
@@ -1501,12 +1593,14 @@
         // Current year in the footer
         document.getElementById("year").textContent = new Date().getFullYear();
 
-        // Show consent banner only if no decision has been made
-        document.addEventListener('DOMContentLoaded', function () {
-            if (!window.consentGiven && !window.consentDeclined) {
-                document.getElementById('consent-banner').style.display = 'flex';
-            }
-        });
+        // Consent controls. The banner shows until a choice is made;
+        // "Cookie settings" in the footer reopens it so consent can be withdrawn.
+        document.getElementById('consent-accept').addEventListener('click', giveConsent);
+        document.getElementById('consent-decline').addEventListener('click', declineConsent);
+        document.getElementById('cookie-settings').addEventListener('click', showConsentBanner);
+        if (!window.consentGiven && !window.consentDeclined) {
+            showConsentBanner();
+        }
 
         // Staggered reveal on scroll
         (function () {
@@ -1526,6 +1620,15 @@
     </script>
 
     <!-- ============ STRUCTURED DATA ============ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "The Rebelist",
+      "alternateName": "Rebelist",
+      "url": "https://rebelist.github.io/"
+    }
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
