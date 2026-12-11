@@ -1,6 +1,6 @@
 # Timid Rebel
 
-> Francisco Vilgre La Madrid ("Fran"), Product Engineer in Munich, building backend systems since 2012. He leads an engineering team, tests his own product ideas from the problem to the code, and writes about how software gets built and what AI changes for engineers.
+> Francisco Vilgre La Madrid ("Fran"), Product Engineer in Munich, building backend systems since 2012. He works as an Engineering Manager, tests his own product ideas from the problem, through the code, to the customer, and writes about how software gets built and what AI changes for engineers.
 
 Timid Rebel (https://timidrebel.com) is his personal site: a short track record, selected writing, side projects and the principles he works by. The name is self-irony: a rebel who prefers writing to speaking up in meetings.
 
@@ -9,7 +9,7 @@ Timid Rebel (https://timidrebel.com) is his personal site: a short track record,
 - Track record: Engineering Manager at Jochen Schweizer mydays (Munich, since 2020, earlier as solutions architect and senior engineer), Senior Software Engineer at Westwing (2015–2020), Software Engineer at Stepstone (2012–2015).
 - Writing: essays on Medium about engineering culture, leadership and AI.
 - Projects: streamline (delivery metrics from Jira into Grafana), revelations (a RAG prototype over Confluence), hack (a team CLI), and Kiteshift (in early development, private).
-- Principles: decisions sit next to the work, outcomes are the metric, loosely coupled systems, and dissent needs a strategy.
+- Principles: decisions sit next to the work, outcomes are the metric, range beats specialisation, and dissent needs a strategy.
 
 ## How to use it
 
