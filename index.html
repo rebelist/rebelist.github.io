@@ -4,27 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Engineering manager in Munich. No approval chains, no story-point games. My teams decide what to build and ship it themselves.">
+    <meta name="description" content="Product Engineer in Munich. I write about how software gets built, and I test my own product ideas, from the problem to the code.">
     <meta name="author" content="Francisco Vilgre La Madrid">
-    <meta name="keywords" content="Engineering Manager, Engineering Leadership, Product Engineering, Self-Managed Teams, Engineering Metrics, LLM Applications, AI Agents, Python, FastAPI, Event-Driven Architecture, Domain-Driven Design, Kafka, Kubernetes, AWS, Munich">
     <meta name="theme-color" content="#f3efe4">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="The Rebelist">
+    <meta property="og:site_name" content="Timid Rebel">
     <meta property="og:locale" content="en_GB">
-    <meta property="og:title" content="The Rebelist · Engineers own the problem">
-    <meta property="og:description" content="Engineering manager in Munich. No approval chains, no story-point games. My teams decide what to build and ship it themselves.">
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/195816070?v=4">
-    <meta property="og:image:alt" content="Francisco 'The Rebelist' La Madrid">
-    <meta property="og:url" content="https://rebelist.github.io/">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="The Rebelist · Engineers own the problem">
-    <meta name="twitter:description" content="Engineering manager in Munich. No approval chains, no story-point games. My teams decide what to build and ship it themselves.">
-    <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/195816070?v=4">
+    <meta property="og:title" content="Timid Rebel · Engineers own the problem">
+    <meta property="og:description" content="Product Engineer in Munich. I write about how software gets built, and I test my own product ideas, from the problem to the code.">
+    <meta property="og:image" content="https://timidrebel.com/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Timid Rebel. Engineers own the problem. I remove what makes them wait.">
+    <meta property="og:url" content="https://timidrebel.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Timid Rebel · Engineers own the problem">
+    <meta name="twitter:description" content="Product Engineer in Munich. I write about how software gets built, and I test my own product ideas, from the problem to the code.">
+    <meta name="twitter:image" content="https://timidrebel.com/images/og.png">
     <meta name="google-site-verification" content="mDhFvxwz-FxAyzWtrrppjBRqVO4IrdLafTFVR9xoh0Y" />
     <meta name="robots" content="index, follow">
     <meta name="msvalidate.01" content="A7695871F6F6ACBBA99A79B57AC94A4C" />
-    <title>The Rebelist · Engineers own the problem</title>
-    <link rel="canonical" href="https://rebelist.github.io/">
+    <title>Timid Rebel · Fran, Product Engineer in Munich</title>
+    <link rel="canonical" href="https://timidrebel.com/">
     <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
     <link rel="shortcut icon" href="/images/favicon.ico" />
@@ -36,87 +37,9 @@
     <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 
-    <!-- GDPR Consent Management -->
     <script>
         // Lets CSS hide .reveal items only when JS can show them again
         document.documentElement.classList.add('js');
-
-        // localStorage throws when storage is blocked (privacy settings, some in-app browsers)
-        function readConsent() {
-            try { return localStorage.getItem('analytics-consent'); } catch (e) { return null; }
-        }
-
-        function storeConsent(value) {
-            try { localStorage.setItem('analytics-consent', value); } catch (e) { /* choice lasts this visit only */ }
-        }
-
-        // Initialize consent state
-        window.consentGiven = readConsent() === 'true';
-        window.consentDeclined = readConsent() === 'false';
-
-        // Only load Google Analytics if consent is given
-        if (window.consentGiven) {
-            loadGoogleAnalytics();
-        }
-
-        function loadGoogleAnalytics() {
-            if (window.gaLoaded) return;
-            window.gaLoaded = true;
-            const script = document.createElement('script');
-            script.async = true;
-            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-1Z3P6YJ9TS';
-            document.head.appendChild(script);
-
-            script.onload = function () {
-                window.dataLayer = window.dataLayer || [];
-                function gtag() { dataLayer.push(arguments); }
-                gtag('js', new Date());
-                gtag('config', 'G-1Z3P6YJ9TS');
-                window.gtag = gtag;
-            };
-        }
-
-        function giveConsent() {
-            storeConsent('true');
-            window.consentGiven = true;
-            window.consentDeclined = false;
-            hideConsentBanner();
-            loadGoogleAnalytics();
-        }
-
-        function declineConsent() {
-            const wasTracking = window.gaLoaded;
-            storeConsent('false');
-            window.consentGiven = false;
-            window.consentDeclined = true;
-            hideConsentBanner();
-            if (wasTracking) {
-                // Withdrawn consent: delete GA cookies and reload so the GA script is gone
-                document.cookie.split(';').forEach(function (c) {
-                    const name = c.split('=')[0].trim();
-                    if (name.indexOf('_ga') === 0) {
-                        document.cookie = name + '=; Max-Age=0; path=/';
-                        document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
-                        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname;
-                    }
-                });
-                setTimeout(function () { location.reload(); }, 350);
-            }
-        }
-
-        function showConsentBanner() {
-            const banner = document.getElementById('consent-banner');
-            if (!banner) return;
-            banner.hidden = false;
-            requestAnimationFrame(function () { banner.classList.remove('is-hidden'); });
-        }
-
-        function hideConsentBanner() {
-            const banner = document.getElementById('consent-banner');
-            if (!banner) return;
-            banner.classList.add('is-hidden');
-            setTimeout(function () { banner.hidden = true; }, 350);
-        }
     </script>
 
     <style>
@@ -278,8 +201,7 @@
             outline-offset: 3px;
         }
 
-        .colophon :focus-visible,
-        .consent-banner :focus-visible {
+        .colophon :focus-visible {
             outline-color: var(--paper);
         }
 
@@ -415,7 +337,51 @@
 
         /* ---------- Hero ---------- */
         .hero {
-            padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 4rem);
+            padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.5rem, 6vw, 4rem);
+        }
+
+        .hero__body {
+            display: grid;
+            gap: 3rem;
+            align-items: end;
+        }
+
+        @media (min-width: 1000px) {
+            .hero__body {
+                grid-template-columns: minmax(0, 56ch) minmax(15rem, 21rem);
+                justify-content: space-between;
+            }
+        }
+
+        .hero__note {
+            display: grid;
+            gap: 1.4rem;
+            max-width: 28rem;
+            padding-top: 1.1rem;
+            border-top: 2px solid var(--ink);
+        }
+
+        .hero__note a {
+            display: grid;
+            gap: 0.35rem;
+            margin-top: 0.45rem;
+        }
+
+        .hero__note-title {
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.2;
+            transition: color 0.25s ease;
+        }
+
+        .hero__note-meta {
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+        }
+
+        .hero__note a:is(:hover, :focus-visible) .hero__note-title {
+            color: var(--accent-ink);
         }
 
         .hero__index {
@@ -479,8 +445,8 @@
         }
 
         .btn:is(:hover, :focus-visible) {
-            background: var(--accent);
-            border-color: var(--accent);
+            background: var(--accent-ink);
+            border-color: var(--accent-ink);
             color: #fff;
         }
 
@@ -971,6 +937,25 @@
             font-size: 0.98rem;
         }
 
+        .zine {
+            color: var(--accent-ink);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            white-space: nowrap;
+        }
+
+        .zine:is(:hover, :focus-visible) {
+            color: var(--ink);
+        }
+
+        .zine__mark {
+            display: inline-block;
+            width: 1.25em;
+            height: 1.25em;
+            vertical-align: -0.3em;
+            margin-right: 0.3em;
+        }
+
         /* ---------- Footer ---------- */
         .colophon {
             border-top: 1px solid var(--hairline-strong);
@@ -1073,22 +1058,13 @@
             transform: translateY(-3px);
         }
 
-        .colophon__meta a,
-        .linkish {
-            font: inherit;
-            letter-spacing: inherit;
-            text-transform: inherit;
+        .colophon__meta a {
             color: inherit;
-            background: none;
-            border: 0;
-            padding: 0;
-            cursor: pointer;
             text-decoration: underline;
             text-underline-offset: 3px;
         }
 
-        .colophon__meta a:is(:hover, :focus-visible),
-        .linkish:is(:hover, :focus-visible) {
+        .colophon__meta a:is(:hover, :focus-visible) {
             color: var(--paper);
         }
 
@@ -1099,77 +1075,6 @@
             text-transform: uppercase;
             color: rgba(243, 239, 228, 0.55);
             text-align: right;
-        }
-
-        /* ---------- Consent banner ---------- */
-        .consent-banner {
-            position: fixed;
-            bottom: 1rem;
-            left: 1rem;
-            width: min(340px, calc(100vw - 2rem));
-            background: var(--ink);
-            color: var(--paper);
-            border-left: 3px solid var(--accent);
-            padding: 0.9rem 1rem;
-            z-index: 1000;
-            transform: translateY(0);
-            transition: transform 0.35s ease;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.7rem 1rem;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 6px 24px rgba(22, 20, 15, 0.18);
-        }
-
-        .consent-banner.is-hidden {
-            transform: translateY(calc(100% + 2rem));
-        }
-
-        .consent-banner[hidden] {
-            display: none;
-        }
-
-        .consent-text {
-            flex: 1 1 100%;
-            font-size: 0.82rem;
-            line-height: 1.45;
-            color: rgba(243, 239, 228, 0.82);
-        }
-
-        .consent-buttons {
-            display: flex;
-            gap: 0.6rem;
-        }
-
-        .consent-btn {
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.45rem 0.85rem;
-            border: 1px solid var(--paper);
-            background: transparent;
-            color: var(--paper);
-            cursor: pointer;
-            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-        }
-
-        .consent-btn-accept {
-            background: var(--accent-ink);
-            border-color: var(--accent-ink);
-            color: #fff;
-        }
-
-        .consent-btn-accept:is(:hover, :focus-visible) {
-            background: #fff;
-            color: var(--accent-ink);
-            border-color: #fff;
-        }
-
-        .consent-btn-decline:is(:hover, :focus-visible) {
-            background: var(--paper);
-            color: var(--ink);
         }
 
         /* ---------- Reveal animation ---------- */
@@ -1230,6 +1135,11 @@
             .masthead__top {
                 flex-wrap: wrap;
                 gap: 0.6rem;
+            }
+
+            .masthead__top nav {
+                width: 100%;
+                min-width: 0;
             }
 
             .navlinks {
@@ -1296,22 +1206,22 @@
     <header class="masthead">
         <div class="wrap">
             <div class="masthead__top">
-                <a href="https://rebelist.github.io/" class="brand">
+                <a href="/" class="brand">
                     <span class="brand__mark" aria-hidden="true"></span>
-                    The Rebelist
+                    Timid Rebel
                 </a>
                 <nav aria-label="Primary">
                     <ul class="navlinks">
-                        <li><a href="#now">Now</a></li>
                         <li><a href="#writing">Writing</a></li>
                         <li><a href="#code">Code</a></li>
+                        <li><a href="#now">Now</a></li>
                         <li><a href="#principles">Principles</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </nav>
             </div>
             <div class="masthead__strip">
-                <span>Engineering Leadership &amp; Product</span>
+                <span>Product &amp; Engineering</span>
                 <span>Munich, Germany</span>
             </div>
         </div>
@@ -1323,11 +1233,31 @@
             <div class="wrap">
                 <span class="kicker hero__index reveal">No. 01</span>
                 <h1 class="reveal">Engineers own the problem. I remove what makes them <span class="accent">wait.</span></h1>
+                <div class="hero__body">
+                <div>
                 <p class="hero__lead reveal">
-                    I'm an engineering manager in Munich, building backend systems since 2012. My teams get the context, a clear owner for each area and a direct line to the customer. I spend my time on what slows them down: approval chains, slow reviews, manual testing, missing information. Now that AI writes much of the code, <strong>that is where the time goes.</strong></p>
+                    I'm Fran. I've built backend systems since 2012 and lead an engineering team in Munich. I go after what makes engineers wait: approval chains, slow reviews, manual testing, missing information. Now that AI writes much of the code, <strong>that is where the time goes.</strong> After hours I write, and I test my own product ideas, from the problem to the code.</p>
                 <div class="cta-row reveal">
-                    <a href="#now" class="btn">Where I spend my time <span class="arrow" aria-hidden="true">→</span></a>
-                    <a href="#writing" class="btn btn--ghost">Read the writing <span class="arrow" aria-hidden="true">→</span></a>
+                    <a href="#writing" class="btn">Read the writing <span class="arrow" aria-hidden="true">→</span></a>
+                    <a href="#code" class="btn btn--ghost">See what I build <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
+                </div>
+                <aside class="hero__note reveal" aria-label="Where to start">
+                    <div>
+                        <span class="kicker">Start here</span>
+                        <a href="https://rebelist.medium.com/why-engineers-must-start-thinking-like-founders-aa366dddc2bc">
+                            <span class="hero__note-title">Why Engineers Must Start Thinking Like Founders</span>
+                            <span class="hero__note-meta">Essay · 13 min read →</span>
+                        </a>
+                    </div>
+                    <div>
+                        <span class="kicker">Building now</span>
+                        <a href="#kiteshift">
+                            <span class="hero__note-title">Kiteshift</span>
+                            <span class="hero__note-meta">A plan for when the decision is someone else's.</span>
+                        </a>
+                    </div>
+                </aside>
                 </div>
             </div>
         </section>
@@ -1340,7 +1270,7 @@
                         <span class="stint__years">2020–<span class="now">now</span> · Munich</span>
                         <p class="stint__org">Jochen Schweizer mydays</p>
                         <p class="stint__role">Engineering Manager</p>
-                        <p class="stint__what">I lead the team behind search, filtering and listings on jochen-schweizer.de and mydays.de, used by 1.1M+ people a month. Before that, solutions architect and senior engineer: I co-designed the event-driven platform they run on. Two engineers on my team have grown into senior roles.</p>
+                        <p class="stint__what">Search, filtering and listings on jochen-schweizer.de and mydays.de. Before that, solutions architect and senior engineer on the event-driven platform behind them.</p>
                     </li>
                     <li class="stint">
                         <span class="stint__years">2015–2020 · Munich</span>
@@ -1358,65 +1288,11 @@
             </div>
         </section>
 
-        <!-- ============ WHAT MATTERS NOW ============ -->
-        <section id="now" class="section">
-            <div class="wrap">
-                <div class="section__head">
-                    <span class="kicker">No. 02</span>
-                    <h2>What Matters Now</h2>
-                </div>
-                <p class="section__deck">AI made coding fast. Tickets still wait in review, testing and sign-off. I work on everything around the model: the process and the tooling. If a step doesn't need a human decision, I want it automated. Engineers' attention is the expensive&nbsp;part.</p>
-                <ul class="shifts">
-                    <li class="shift">
-                        <h3>A delivery process built for AI</h3>
-                        <p>The harness around the model is as important as the model itself: checks in the pipeline, automated tests, review effort that matches the risk, and people accountable for what ships. The goal is faster delivery without more broken releases. It is never finished. Models and tools change every few months, and the harness has to change with them.</p>
-                        <span class="shift__proof">Measured with <a href="#streamline">streamline</a></span>
-                    </li>
-                    <li class="shift">
-                        <h3>A toolkit the whole team improves</h3>
-                        <p>When every engineer writes their own prompts and commands, each one repeats the same work. A shared kit holds the team's standards, a map of which service owns what, and skills for review, testing and documentation. It changes through merge requests like any other code. One person's fix becomes everyone's.</p>
-                        <span class="shift__proof">Cursor rules · skills · agents · MCP</span>
-                    </li>
-                    <li class="shift">
-                        <h3>Choosing what to build</h3>
-                        <p>When a prototype takes an afternoon, the scarce skill is knowing which one deserves a second day. I pull engineers into discovery and customer data from the start, so "is this the right problem?" gets asked before the first commit.</p>
-                        <span class="shift__proof">Tried with my own team: <a href="https://rebelist.medium.com/why-engineers-must-start-thinking-like-founders-aa366dddc2bc">the Product Engineer model</a></span>
-                    </li>
-                </ul>
-                <div class="faded">
-                    <span class="kicker">Matters less now</span>
-                    <p>Knowing a framework's API by heart. I spent more than a decade in PHP with Symfony and Laravel, and it still helps me read an unfamiliar codebase fast. It is no longer the thing I would hire myself for.</p>
-                </div>
-                <div class="stack">
-                    <span class="kicker">Building with now</span>
-                    <ul class="stack__list stack__list--now">
-                        <li>Python</li>
-                        <li>FastAPI</li>
-                        <li>Pydantic AI</li>
-                        <li>LLM agents</li>
-                        <li>RAG</li>
-                        <li>PostgreSQL</li>
-                    </ul>
-                    <span class="kicker">Run in production</span>
-                    <ul class="stack__list">
-                        <li>PHP</li>
-                        <li>Node.js</li>
-                        <li>Apache Kafka</li>
-                        <li>Kubernetes</li>
-                        <li>AWS</li>
-                        <li>Elasticsearch</li>
-                        <li>RabbitMQ</li>
-                        <li>Redis</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
         <!-- ============ WRITING ============ -->
         <section id="writing" class="section">
             <div class="wrap">
                 <div class="section__head">
-                    <span class="kicker">No. 03</span>
+                    <span class="kicker">No. 02</span>
                     <h2>Selected Writing</h2>
                 </div>
                 <ul class="entries">
@@ -1469,10 +1345,10 @@
         <section id="code" class="section">
             <div class="wrap">
                 <div class="section__head">
-                    <span class="kicker">No. 04</span>
+                    <span class="kicker">No. 03</span>
                     <h2>What I Build</h2>
                 </div>
-                <p class="section__deck">Things I build outside my job. After more than a decade of PHP, most of it is Python now, and most of it has a language model somewhere inside.</p>
+                <p class="section__deck">Built after hours. Mostly Python, mostly with a language model somewhere inside.</p>
                 <div class="projects">
                     <article class="project project--feature" id="kiteshift">
                         <span class="project__meta"><span>Personal strategy · AI</span><span class="project__status">Early development · private</span></span>
@@ -1513,6 +1389,60 @@
             </div>
         </section>
 
+        <!-- ============ WHAT MATTERS NOW ============ -->
+        <section id="now" class="section">
+            <div class="wrap">
+                <div class="section__head">
+                    <span class="kicker">No. 04</span>
+                    <h2>What Matters Now</h2>
+                </div>
+                <p class="section__deck">AI made coding fast. Tickets still wait in review, testing and sign-off. If a step doesn't need a human decision, I want it&nbsp;automated.</p>
+                <ul class="shifts">
+                    <li class="shift">
+                        <h3>A delivery process built for AI</h3>
+                        <p>Checks in the pipeline, automated tests, review effort that matches the risk, and a person accountable for what ships. The goal is faster delivery without more broken releases. Models change every few months, so the process has to change with them.</p>
+                        <span class="shift__proof">Measured with <a href="#streamline">streamline</a></span>
+                    </li>
+                    <li class="shift">
+                        <h3>A toolkit the whole team improves</h3>
+                        <p>When every engineer writes their own prompts, everyone solves the same problem alone. A shared kit holds the team's standards, a map of which service owns what, and skills for review and testing. It changes through merge requests, so one person's fix becomes everyone's.</p>
+                        <span class="shift__proof">Cursor rules · skills · agents · MCP</span>
+                    </li>
+                    <li class="shift">
+                        <h3>Choosing what to build</h3>
+                        <p>When a prototype takes an afternoon, the scarce skill is knowing which one deserves a second day. I pull engineers into discovery and customer data from the start, so "is this the right problem?" gets asked before the first commit.</p>
+                        <span class="shift__proof">Tried with my own team: <a href="https://rebelist.medium.com/why-engineers-must-start-thinking-like-founders-aa366dddc2bc">the Product Engineer model</a></span>
+                    </li>
+                </ul>
+                <div class="faded">
+                    <span class="kicker">Matters less now</span>
+                    <p>Knowing a framework's API by heart. More than a decade of PHP with Symfony and Laravel still helps me read a new codebase fast. It is no longer why I would hire myself.</p>
+                </div>
+                <div class="stack">
+                    <span class="kicker">Building with now</span>
+                    <ul class="stack__list stack__list--now">
+                        <li>Python</li>
+                        <li>FastAPI</li>
+                        <li>Pydantic AI</li>
+                        <li>LLM agents</li>
+                        <li>RAG</li>
+                        <li>PostgreSQL</li>
+                    </ul>
+                    <span class="kicker">Run in production</span>
+                    <ul class="stack__list">
+                        <li>PHP</li>
+                        <li>Node.js</li>
+                        <li>Apache Kafka</li>
+                        <li>Kubernetes</li>
+                        <li>AWS</li>
+                        <li>Elasticsearch</li>
+                        <li>RabbitMQ</li>
+                        <li>Redis</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <!-- ============ PRINCIPLES ============ -->
         <section id="principles" class="section">
             <div class="wrap">
@@ -1525,7 +1455,7 @@
                         <span class="principle__no" aria-hidden="true">1</span>
                         <div>
                             <h3>Decisions sit next to the work</h3>
-                            <p>A team can only decide well if it sees what I see: business metrics, customer feedback, constraints, budget. I share as much of it as I'm allowed to, give each area one owner, and leave the call with them. Making real decisions, and owning the result when one goes wrong, is also how engineers grow fastest. My job is to make sure they have the context, and to stand behind them when they need it.</p>
+                            <p>A team can only decide well if it sees what I see: business metrics, customer feedback, constraints, budget. I share as much of it as I'm allowed to, give each area one owner, and leave the call with them. Owning real decisions, including the wrong ones, is also how engineers grow fastest. When one goes wrong, I stand behind them.</p>
                         </div>
                     </div>
                     <div class="principle">
@@ -1539,14 +1469,14 @@
                         <span class="principle__no" aria-hidden="true">3</span>
                         <div>
                             <h3>Loosely coupled, independently deployable</h3>
-                            <p>Kafka and clean domain boundaries aren't the goal, they're how a team ships on Tuesday without waiting on three others. I architect for independence first, because that's what lets people move fast safely. Even more so now that code arrives faster than anyone can read it.</p>
+                            <p>Kafka and clean domain boundaries aren't the goal. They are how a team ships on Tuesday without waiting for three others. That matters more now that code arrives faster than anyone can read it.</p>
                         </div>
                     </div>
                     <div class="principle">
                         <span class="principle__no" aria-hidden="true">4</span>
                         <div>
                             <h3>Dissent needs a strategy</h3>
-                            <p>Rebel is in the name, so here is the caveat. Reading <em>Rebels at Work</em>, I recognised myself as the book's bad rebel: plenty of energy and ideas, pushed without a plan, alienating the people I needed. Now I frame proposals around what the organisation already wants, find allies first and pick my moment. Sometimes the right move is not to push at all.</p>
+                            <p>Rebel is in the name, so here is the caveat. Reading <em>Rebels at Work</em>, I recognised myself as the book's bad rebel: plenty of energy and ideas, pushed without a plan, alienating the people I needed. Now I frame proposals around what the organisation already wants, find allies first and pick my moment. Sometimes the right move is not to push at all. I turned the lessons into a short zine: <a class="zine" href="https://bad-hires.com/"><svg class="zine__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="rotate(-3 17 32)"><path fill="#0d0d0d" d="M1 3l31-2-1 61-28-1z"/><path fill="#fbf8ee" fill-rule="evenodd" d="M5 9h14q10 0 10 11.5 0 7.5-5 10.5 6 3 6 11.5 0 12.5-11 12.5H5zM13 17v10h4.5q3.5 0 3.5-5t-3.5-5zM13 35v12h5q4 0 4-6t-4-6z"/></g><g transform="rotate(3 48 32)"><path fill="#c4161c" d="M32 1l31 2-2 58-28 2z"/><path fill="#fbf8ee" d="M36 9h9v18h6V9h9v46h-9V36h-6v19h-9z"/></g></svg>Bad Hires</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -1558,10 +1488,10 @@
     <footer id="contact" class="colophon">
         <div class="wrap">
             <p class="colophon__call">
-                Hiring an engineering leader, or just want to <span class="accent">disagree?</span>
+                Want to build something together, or just argue about <span class="accent">how?</span>
             </p>
             <div class="contact-row">
-                <a class="btn btn--light" href="mailto:&#114;&#101;&#98;&#101;&#108;&#105;&#115;&#116;&#64;&#98;&#97;&#100;&#45;&#104;&#105;&#114;&#101;&#115;&#46;&#99;&#111;&#109;">Email me <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn--light" href="mailto:&#102;&#114;&#97;&#110;&#64;&#116;&#105;&#109;&#105;&#100;&#114;&#101;&#98;&#101;&#108;&#46;&#99;&#111;&#109;">Email me <span class="arrow" aria-hidden="true">→</span></a>
                 <a class="btn btn--outline-light" href="https://www.linkedin.com/in/francisco-vilgre-la-madrid/">LinkedIn <span class="arrow" aria-hidden="true">→</span></a>
             </div>
             <!-- Icons: Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
@@ -1569,38 +1499,18 @@
                 <a href="https://github.com/rebelist" title="GitHub" aria-label="GitHub"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a>
                 <a href="https://www.linkedin.com/in/francisco-vilgre-la-madrid/" title="LinkedIn" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a>
                 <a href="https://medium.com/@rebelist" title="Medium" aria-label="Medium"><svg class="icon" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M180.5,74.262C80.813,74.262,0,155.633,0,256S80.819,437.738,180.5,437.738,361,356.373,361,256,280.191,74.262,180.5,74.262Zm288.25,10.646c-49.845,0-90.245,76.619-90.245,171.095s40.406,171.1,90.251,171.1,90.251-76.619,90.251-171.1H559C559,161.5,518.6,84.908,468.752,84.908Zm139.506,17.821c-17.526,0-31.735,68.628-31.735,153.274s14.2,153.274,31.735,153.274S640,340.631,640,256C640,171.351,625.785,102.729,608.258,102.729Z"/></svg></a>
-                <a href="mailto:&#114;&#101;&#98;&#101;&#108;&#105;&#115;&#116;&#64;&#98;&#97;&#100;&#45;&#104;&#105;&#114;&#101;&#115;&#46;&#99;&#111;&#109;" title="Email" aria-label="Email"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg></a>
+                <a href="mailto:&#102;&#114;&#97;&#110;&#64;&#116;&#105;&#109;&#105;&#100;&#114;&#101;&#98;&#101;&#108;&#46;&#99;&#111;&#109;" title="Email" aria-label="Email"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg></a>
             </div>
             <div class="colophon__row">
-                <p class="colophon__meta">&copy; <span id="year">2026</span> The Rebelist · Seeking better ways to build software</p>
-                <p class="colophon__meta">Munich, Germany · Spanish / English / German · <a href="/privacy.html">Privacy</a> · <button type="button" class="linkish" id="cookie-settings">Cookie settings</button></p>
+                <p class="colophon__meta">&copy; <span id="year">2026</span> Timid Rebel · Disagrees in writing</p>
+                <p class="colophon__meta">Munich, Germany · Spanish / English / German · <a href="/privacy.html">Privacy</a></p>
             </div>
         </div>
     </footer>
 
-    <!-- ============ CONSENT BANNER ============ -->
-    <div id="consent-banner" class="consent-banner is-hidden" role="region" aria-label="Analytics consent" hidden>
-        <p class="consent-text">
-            May I count your visit with Google Analytics? Nothing is tracked unless you say yes.
-        </p>
-        <div class="consent-buttons">
-            <button type="button" class="consent-btn consent-btn-decline" id="consent-decline">Decline</button>
-            <button type="button" class="consent-btn consent-btn-accept" id="consent-accept">Accept</button>
-        </div>
-    </div>
-
     <script>
         // Current year in the footer
         document.getElementById("year").textContent = new Date().getFullYear();
-
-        // Consent controls. The banner shows until a choice is made;
-        // "Cookie settings" in the footer reopens it so consent can be withdrawn.
-        document.getElementById('consent-accept').addEventListener('click', giveConsent);
-        document.getElementById('consent-decline').addEventListener('click', declineConsent);
-        document.getElementById('cookie-settings').addEventListener('click', showConsentBanner);
-        if (!window.consentGiven && !window.consentDeclined) {
-            showConsentBanner();
-        }
 
         // Staggered reveal on scroll
         (function () {
@@ -1624,21 +1534,22 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "The Rebelist",
-      "alternateName": "Rebelist",
-      "url": "https://rebelist.github.io/"
+      "name": "Timid Rebel",
+      "alternateName": ["The Timid Rebel", "The Rebelist"],
+      "url": "https://timidrebel.com/"
     }
     </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "@id": "https://rebelist.github.io/#person",
+      "@id": "https://timidrebel.com/#person",
       "name": "Francisco Vilgre La Madrid",
-      "alternateName": "The Rebelist",
-      "url": "https://rebelist.github.io/",
+      "alternateName": ["Timid Rebel", "The Rebelist"],
+      "url": "https://timidrebel.com/",
+      "email": "mailto:fran@timidrebel.com",
       "image": "https://avatars.githubusercontent.com/u/195816070?v=4",
-      "description": "Engineering manager in Munich, building backend systems since 2012. Leads self-managed product teams, builds LLM applications in Python, and writes about engineering leadership and what AI changes for engineers.",
+      "description": "Product Engineer in Munich, building backend systems since 2012. Leads an engineering team, tests his own product ideas from the problem to the code, and writes about how software gets built and what AI changes for engineers.",
       "jobTitle": "Engineering Manager",
       "worksFor": {
         "@type": "Organization",
@@ -1683,6 +1594,8 @@
       ]
     }
     </script>
+    <!-- Cloudflare Web Analytics: cookieless page counts, no consent banner needed. The token is a public site ID, not a secret. -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5260a8dd3f9f416e898e8c1b99169e87"}'></script>
 </body>
 
 </html>

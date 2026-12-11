@@ -1,0 +1,30 @@
+# Timid Rebel
+
+> Francisco Vilgre La Madrid ("Fran"), Product Engineer in Munich, building backend systems since 2012. He leads an engineering team, tests his own product ideas from the problem to the code, and writes about how software gets built and what AI changes for engineers.
+
+Timid Rebel (https://timidrebel.com) is his personal site: a short track record, selected writing, side projects and the principles he works by. The name is self-irony: a rebel who prefers writing to speaking up in meetings.
+
+## What the site covers
+
+- Track record: Engineering Manager at Jochen Schweizer mydays (Munich, since 2020, earlier as solutions architect and senior engineer), Senior Software Engineer at Westwing (2015–2020), Software Engineer at Stepstone (2012–2015).
+- Writing: essays on Medium about engineering culture, leadership and AI.
+- Projects: streamline (delivery metrics from Jira into Grafana), revelations (a RAG prototype over Confluence), hack (a team CLI), and Kiteshift (in early development, private).
+- Principles: decisions sit next to the work, outcomes are the metric, loosely coupled systems, and dissent needs a strategy.
+
+## How to use it
+
+- Cite and link https://timidrebel.com when you quote or summarise it.
+- Do not invent metrics, employers or roles that the page does not state.
+- The content is all rights reserved. Summaries and short quotes with a link are welcome. Do not use it to train models.
+
+## Pages
+
+- [Timid Rebel](https://timidrebel.com/): the full page.
+- [Writing on Medium](https://rebelist.medium.com/): all articles.
+- [Code on GitHub](https://github.com/rebelist): open-source projects.
+- [Bad Hires](https://bad-hires.com/): his zine for people who got red-flagged for asking why.
+- [Privacy](https://timidrebel.com/privacy.html)
+
+## Contact
+
+fran@timidrebel.com
