@@ -454,6 +454,12 @@
             transform: translateX(5px);
         }
 
+        /* Press feedback, also on phones, which have no hover */
+        .btn:active {
+            transform: scale(0.97);
+            transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background 0.25s ease, color 0.25s ease;
+        }
+
         .btn--ghost {
             background: transparent;
             color: var(--ink);
@@ -786,7 +792,13 @@
             padding: 2rem 1.9rem 1.7rem;
             border-right: 1px solid var(--hairline);
             border-bottom: 1px solid var(--hairline);
-            transition: background 0.3s ease;
+            transition: background 0.3s ease, box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Marks the card an in-page link jumped to */
+        .project:target:not(.project--feature) {
+            background: var(--paper-deep);
+            box-shadow: inset 0 3px 0 var(--accent);
         }
 
         .project__meta {
@@ -1236,7 +1248,7 @@
                 <div class="hero__body">
                 <div>
                 <p class="hero__lead reveal">
-                    I'm an Engineering Manager in Munich. I've built backend systems since 2012. Now that AI writes much of the code, <strong>the hard part is choosing what to build,</strong> then shipping it without waiting on approvals, slow reviews and manual tests. After hours I write about it, and I test my own product ideas, from the problem, through the code, to the customer.</p>
+                    I'm a Product Engineer in Munich, and I've built backend systems since 2012. Now that AI writes much of the code, <strong>the hard part is choosing what to build,</strong> then shipping it without waiting on approvals, slow reviews and manual tests. After hours I write about it, and I test my own product ideas, from the problem, through the code, to the customer.</p>
                 <div class="cta-row reveal">
                     <a href="#writing" class="btn">Read the writing <span class="arrow" aria-hidden="true">→</span></a>
                     <a href="#code" class="btn btn--ghost">See what I build <span class="arrow" aria-hidden="true">→</span></a>
@@ -1293,7 +1305,7 @@
             <div class="wrap">
                 <div class="section__head">
                     <span class="kicker">No. 02</span>
-                    <h2>Selected Writing</h2>
+                    <h2>Selected writing</h2>
                 </div>
                 <ul class="entries">
                     <li>
@@ -1301,7 +1313,7 @@
                             <div class="entry__body">
                                 <span class="entry__meta">Engineering culture · 13 min read</span>
                                 <h3 class="entry__title">Why Engineers Must Start Thinking Like Founders</h3>
-                                <p class="entry__hook">Most software teams are still organised like it's 2010. A model for small, self-managed teams of Product Engineers who own the problem as well as the code, why AI makes it urgent, and what happened when I tried it with my own team.</p>
+                                <p class="entry__hook">Most software teams are still organised like it's 2010. I argue for small, self-managed teams of Product Engineers who own the problem as well as the code. AI makes the change urgent, and I tried it with my own team.</p>
                             </div>
                             <span class="entry__go" aria-hidden="true">→</span>
                         </a>
@@ -1311,7 +1323,7 @@
                             <div class="entry__body">
                                 <span class="entry__meta">Leadership · 11 min read</span>
                                 <h3 class="entry__title">Remote? Office? The Wrong Conversation.</h3>
-                                <p class="entry__hook">If commute time counted as paid work, the return-to-office debate would reverse within a quarter. The arguments follow the bill. On motivation, control, and what forced office days are hiding.</p>
+                                <p class="entry__hook">If commute time counted as paid work, the return-to-office debate would reverse within a quarter. The arguments follow the bill. I also look at motivation, control, and what forced office days are hiding.</p>
                             </div>
                             <span class="entry__go" aria-hidden="true">→</span>
                         </a>
@@ -1321,7 +1333,7 @@
                             <div class="entry__body">
                                 <span class="entry__meta">Communication · 5 min read</span>
                                 <h3 class="entry__title">Everyone Knows You Didn’t Write That</h3>
-                                <p class="entry__hook">When leaders run their messages through AI, people stop trusting what they read. Where I draw the line, writing in my second language.</p>
+                                <p class="entry__hook">When leaders run their messages through AI, people stop trusting what they read. I explain where I draw the line, as someone who writes in a second language.</p>
                             </div>
                             <span class="entry__go" aria-hidden="true">→</span>
                         </a>
@@ -1331,7 +1343,7 @@
                             <div class="entry__body">
                                 <span class="entry__meta">Leadership · 5 min read</span>
                                 <h3 class="entry__title">Why 82% of Your Leaders Shouldn't Be Leading</h3>
-                                <p class="entry__hook">Organisations promote their best engineers into management, then judge them on vision. Why leadership and management need separate tracks, valued equally.</p>
+                                <p class="entry__hook">Organisations promote their best engineers into management, then judge them on vision. Leadership and management should be separate tracks, valued equally.</p>
                             </div>
                             <span class="entry__go" aria-hidden="true">→</span>
                         </a>
@@ -1346,7 +1358,7 @@
             <div class="wrap">
                 <div class="section__head">
                     <span class="kicker">No. 03</span>
-                    <h2>What I Build</h2>
+                    <h2>What I build</h2>
                 </div>
                 <p class="section__deck">Built after hours. Mostly Python, mostly with a language model somewhere inside.</p>
                 <div class="projects">
@@ -1361,7 +1373,7 @@
                             <span class="kicker">Why not just ask a chatbot?</span>
                             <ul class="project__points">
                                 <li><strong>It remembers the people and the places.</strong> What you learn about a manager, a landlord or an office carries over to the next time you deal with them. You confirm every fact before it is saved.</li>
-                                <li><strong>It refuses to bluff.</strong> With too little context, it won't invent a plan. It tells you what is missing.</li>
+                                <li><strong>It refuses to bluff.</strong> With too little context, it tells you what is missing instead of inventing a plan.</li>
                                 <li><strong>The whole plan fits on one board.</strong> You see every step and what it depends on at a glance. The layout comes from the analysis, not from you dragging boxes around.</li>
                                 <li><strong>It teaches you the method.</strong> You learn to plan this way yourself. If you stop needing it, that counts as a success.</li>
                             </ul>
@@ -1376,7 +1388,7 @@
                     <a class="project" id="revelations" href="https://github.com/rebelist/revelations">
                         <span class="project__meta"><span>LLM · RAG</span><span>Learning prototype</span></span>
                         <h3 class="project__name">revelations</h3>
-                        <span class="project__desc">A retrieval-augmented generation prototype that indexes Confluence spaces, so answers to internal questions are one query away.</span>
+                        <span class="project__desc">A retrieval-augmented generation prototype that indexes Confluence spaces, so people can ask questions about internal docs instead of searching through pages.</span>
                         <span class="project__go">View on GitHub <span class="arrow" aria-hidden="true">→</span></span>
                     </a>
                     <a class="project" href="https://github.com/rebelist/hack">
@@ -1394,7 +1406,7 @@
             <div class="wrap">
                 <div class="section__head">
                     <span class="kicker">No. 04</span>
-                    <h2>What Matters Now</h2>
+                    <h2>What matters now</h2>
                 </div>
                 <p class="section__deck">AI made coding fast. Tickets still wait in review, testing and sign-off. If a step doesn't need a human decision, I want it&nbsp;automated.</p>
                 <ul class="shifts">
@@ -1416,7 +1428,7 @@
                 </ul>
                 <div class="faded">
                     <span class="kicker">Matters less now</span>
-                    <p>Knowing a framework's API by heart. More than a decade of PHP with Symfony and Laravel still helps me read a new codebase fast. It is no longer why I would hire myself.</p>
+                    <p>Knowing a framework's API by heart. More than a decade of PHP with Symfony and Laravel still helps me read a new codebase fast, but it's no longer why I'd hire myself.</p>
                 </div>
                 <div class="stack">
                     <span class="kicker">Building with now</span>
@@ -1448,7 +1460,7 @@
             <div class="wrap">
                 <div class="section__head">
                     <span class="kicker">No. 05</span>
-                    <h2>What Guides Me</h2>
+                    <h2>What guides me</h2>
                 </div>
                 <div class="principles">
                     <div class="principle">
@@ -1476,7 +1488,7 @@
                         <span class="principle__no" aria-hidden="true">4</span>
                         <div>
                             <h3>Dissent needs a strategy</h3>
-                            <p>Rebel is in the name, so here is the caveat. Reading <em>Rebels at Work</em>, I recognised myself as the book's bad rebel: plenty of energy and ideas, pushed without a plan, alienating the people I needed. Now I frame proposals around what the organisation already wants, find allies first and pick my moment. Sometimes the right move is not to push at all. I turned the lessons into a short zine: <a class="zine" href="https://bad-hires.com/"><svg class="zine__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="rotate(-3 17 32)"><path fill="#0d0d0d" d="M1 3l31-2-1 61-28-1z"/><path fill="#fbf8ee" fill-rule="evenodd" d="M5 9h14q10 0 10 11.5 0 7.5-5 10.5 6 3 6 11.5 0 12.5-11 12.5H5zM13 17v10h4.5q3.5 0 3.5-5t-3.5-5zM13 35v12h5q4 0 4-6t-4-6z"/></g><g transform="rotate(3 48 32)"><path fill="#c4161c" d="M32 1l31 2-2 58-28 2z"/><path fill="#fbf8ee" d="M36 9h9v18h6V9h9v46h-9V36h-6v19h-9z"/></g></svg>Bad Hires</a>.</p>
+                            <p>Rebel is in the name, so here is the caveat. When I read <em>Rebels at Work</em>, I recognised myself as the book's bad rebel. I had plenty of energy and ideas, but I pushed them without a plan and lost the people I needed. Now I frame proposals around what the organisation already wants, find allies first and pick my moment. Sometimes the right move is not to push at all. I turned the lessons into a short zine: <a class="zine" href="https://bad-hires.com/"><svg class="zine__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="rotate(-3 17 32)"><path fill="#0d0d0d" d="M1 3l31-2-1 61-28-1z"/><path fill="#fbf8ee" fill-rule="evenodd" d="M5 9h14q10 0 10 11.5 0 7.5-5 10.5 6 3 6 11.5 0 12.5-11 12.5H5zM13 17v10h4.5q3.5 0 3.5-5t-3.5-5zM13 35v12h5q4 0 4-6t-4-6z"/></g><g transform="rotate(3 48 32)"><path fill="#c4161c" d="M32 1l31 2-2 58-28 2z"/><path fill="#fbf8ee" d="M36 9h9v18h6V9h9v46h-9V36h-6v19h-9z"/></g></svg>Bad Hires</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -1520,6 +1532,9 @@
                 a.href = 'mailto:' + flip(a.dataset.u) + '@' + flip(a.dataset.d);
             }, { passive: true }));
         });
+
+        // iOS Safari only applies :active styles when the page listens for touches
+        document.addEventListener('touchstart', () => {}, { passive: true });
 
         // Staggered reveal on scroll
         (function () {
